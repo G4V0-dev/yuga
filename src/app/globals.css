@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --hueso: #f7f3ec;
+  --beige: #e4d9c7;
+  --terracota: #b5643f;
+  --oliva: #4e5b43;
+  --tinta: #2b2622;
+}
+
+* {
+  border-color: rgba(43, 38, 34, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--hueso);
+  color: var(--tinta);
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background-color: rgba(181, 100, 63, 0.22);
+  color: var(--tinta);
+}
+
+:focus-visible {
+  outline: 2px solid var(--terracota);
+  outline-offset: 3px;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif font-medium tracking-tight text-tinta;
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+
+  input,
+  select,
+  textarea {
+    @apply text-tinta;
+  }
+}
+
+@layer components {
+  .contenedor {
+    @apply mx-auto w-full max-w-contenido px-5 sm:px-8 lg:px-10;
+  }
+
+  .boton {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .boton-primario {
+    @apply boton bg-[#A05232] text-crema hover:bg-[#8F4528] active:scale-[0.99];
+  }
+
+  .boton-secundario {
+    @apply boton border border-tinta/20 bg-transparent text-tinta hover:border-tinta/45 hover:bg-beige/40;
+  }
+
+  .boton-oliva {
+    @apply boton bg-oliva text-crema hover:bg-[#41503a];
+  }
+
+  .campo {
+    @apply w-full rounded-xl border border-tinta/15 bg-crema px-4 py-3 text-sm outline-none transition placeholder:text-tinta/40 focus:border-terracota focus:ring-2 focus:ring-terracota/20;
+  }
+
+  .etiqueta {
+    @apply text-[11px] font-semibold uppercase tracking-[0.2em] text-tinta/55;
+  }
+
+  .tarjeta {
+    @apply rounded-2xl border border-tinta/10 bg-crema;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.textil {
+  background-blend-mode: soft-light, normal;
+}
+
+.textil-lineas {
+  background-image: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.16) 0px,
+      rgba(255, 255, 255, 0.16) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(43, 38, 34, 0.08) 0px,
+      rgba(43, 38, 34, 0.08) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+}

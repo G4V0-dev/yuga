@@ -1,21 +1,24 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { CarritoProvider } from "@/components/carrito/carrito-provider";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
+const fraunces = localFont({
+  src: "../fonts/fraunces-latin-var.woff2",
   variable: "--font-fraunces",
   display: "swap",
-  weight: ["400", "500", "600"]
+  weight: "100 900",
+  adjustFontFallback: "Times New Roman"
 });
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "../fonts/inter-latin-var.woff2",
   variable: "--font-inter",
-  display: "swap"
+  display: "swap",
+  weight: "100 900",
+  adjustFontFallback: "Arial"
 });
 
 export const metadata: Metadata = {

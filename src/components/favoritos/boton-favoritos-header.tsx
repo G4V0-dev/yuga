@@ -10,7 +10,7 @@ export function BotonFavoritosHeader() {
   return (
     <Link
       href="/favoritos"
-      className="relative inline-flex min-h-11 items-center gap-2 rounded-full border border-tinta/15 px-4 py-2 text-sm font-medium transition hover:border-tinta/35 hover:bg-beige/40"
+      className="relative inline-flex min-h-11 items-center gap-1.5 rounded-full border border-tinta/15 px-2.5 py-2 text-sm font-medium transition hover:border-tinta/35 hover:bg-beige/40 lg:gap-2 lg:px-4"
       aria-label={`Ver favoritos, ${cantidad} ${cantidad === 1 ? "pieza" : "piezas"}`}
     >
       <IconoCorazon className="h-5 w-5" fill={cantidad > 0 ? "currentColor" : "none"} />

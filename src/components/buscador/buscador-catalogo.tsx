@@ -19,6 +19,14 @@ export function BuscadorCatalogo({ cantidad }: Props) {
     setTexto(qUrl);
   }, [qUrl]);
 
+  useEffect(() => {
+    if (window.location.hash !== "#buscador") return;
+    const campo = document.getElementById("buscador");
+    if (!campo) return;
+    campo.scrollIntoView({ block: "center" });
+    campo.focus({ preventScroll: true });
+  }, []);
+
   function escribir(valor: string) {
     setTexto(valor);
     const siguiente = new URLSearchParams(searchParams.toString());

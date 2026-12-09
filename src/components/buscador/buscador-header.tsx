@@ -28,7 +28,7 @@ export function BuscadorHeader() {
     <form
       role="search"
       onSubmit={enviar}
-      className="hidden min-h-10 items-center gap-2 rounded-full border border-tinta/15 bg-crema px-3 transition focus-within:border-terracota md:flex"
+      className="hidden min-h-10 items-center gap-1.5 rounded-full border border-tinta/15 bg-crema px-2.5 transition focus-within:border-terracota md:flex lg:gap-2 lg:px-3"
     >
       <IconoBusqueda className="h-4 w-4 shrink-0 text-tinta/45" />
       <label htmlFor="busqueda-header" className="sr-only">
@@ -39,8 +39,8 @@ export function BuscadorHeader() {
         type="search"
         value={texto}
         onChange={(evento) => setTexto(evento.target.value)}
-        placeholder="Buscar piezas"
-        className="w-24 bg-transparent py-2 text-sm outline-none placeholder:text-tinta/40 lg:w-40"
+        placeholder="Buscar"
+        className="w-16 bg-transparent py-2 text-sm outline-none placeholder:text-tinta/40 lg:w-40"
       />
     </form>
   );

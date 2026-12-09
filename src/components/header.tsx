@@ -1,9 +1,13 @@
 import Link from "next/link";
 import { BotonCarrito } from "@/components/carrito/boton-carrito";
+import { BotonFavoritosHeader } from "@/components/favoritos/boton-favoritos-header";
+import { BuscadorHeader } from "@/components/buscador/buscador-header";
+import { IconoBusqueda } from "@/components/iconos";
 
 const enlaces = [
   { href: "/productos", texto: "Catálogo" },
   { href: "/productos?categoria=bufandas", texto: "Bufandas" },
+  { href: "/nosotros", texto: "Nosotros" },
   { href: "/envios", texto: "Envíos" },
   { href: "/devoluciones", texto: "Devoluciones" }
 ];
@@ -11,17 +15,17 @@ const enlaces = [
 export function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-tinta/10 bg-hueso/90 backdrop-blur-md">
-      <div className="contenedor flex h-16 items-center justify-between gap-4 sm:h-20">
+      <div className="mx-auto flex h-16 w-full max-w-contenido items-center justify-between gap-3 px-4 sm:h-20 sm:px-8 lg:px-10">
         <Link href="/" className="flex items-baseline gap-2.5" aria-label="Yuga, ir al inicio">
           <span className="font-serif text-[26px] font-medium leading-none tracking-tight sm:text-3xl">Yuga</span>
-          <span className="hidden text-[9px] font-semibold uppercase leading-tight tracking-[0.22em] text-tinta/50 sm:block">
+          <span className="hidden text-[9px] font-semibold uppercase leading-tight tracking-[0.22em] text-tinta/50 lg:block">
             Lana
             <br />
             & oficio
           </span>
         </Link>
 
-        <nav aria-label="Navegación principal" className="hidden items-center gap-7 text-sm md:flex">
+        <nav aria-label="Navegación principal" className="hidden items-center gap-4 text-[13px] md:flex lg:gap-7 lg:text-sm">
           {enlaces.map((enlace) => (
             <Link
               key={enlace.href}
@@ -33,13 +37,22 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3">
+          <BuscadorHeader />
           <Link
-            href="/productos"
-            className="rounded-full px-2 py-2 text-sm font-medium text-tinta/70 transition hover:text-tinta md:hidden"
+            href="/productos#buscador"
+            className="grid h-11 w-11 place-items-center rounded-full border border-tinta/15 text-tinta/70 transition hover:border-tinta/35 hover:bg-beige/40 md:hidden"
+            aria-label="Buscar en el catálogo"
           >
-            Productos
+            <IconoBusqueda className="h-5 w-5" />
           </Link>
+          <Link
+            href="/nosotros"
+            className="rounded-full px-1.5 py-2 text-xs font-medium text-tinta/70 transition hover:text-tinta md:hidden"
+          >
+            Nosotros
+          </Link>
+          <BotonFavoritosHeader />
           <BotonCarrito />
         </div>
       </div>

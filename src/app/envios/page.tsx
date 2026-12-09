@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BotonWhatsApp } from "@/components/contacto/boton-whatsapp";
 import { IconoEscudo, IconoFlecha, IconoTabla } from "@/components/iconos";
+import { mensajeEnvio } from "@/lib/contacto";
 
 export const metadata: Metadata = {
   title: "Envíos y entregas",
@@ -181,10 +183,13 @@ export default function PaginaEnvios() {
             <p className="mt-1 text-sm text-tinta/60">Escríbenos a hola@yuga.co y te respondemos el mismo día hábil.</p>
           </div>
         </div>
-        <Link href="/productos" className="boton-primario shrink-0">
-          Ver catálogo
-          <IconoFlecha className="h-4 w-4" />
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <BotonWhatsApp mensaje={mensajeEnvio} variante="contorno" texto="Preguntar por WhatsApp" />
+          <Link href="/productos" className="boton-primario shrink-0">
+            Ver catálogo
+            <IconoFlecha className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CompraProducto } from "@/components/producto/compra-producto";
 import { GaleriaProducto } from "@/components/producto/galeria-producto";
+import { BotonWhatsApp } from "@/components/contacto/boton-whatsapp";
 import { Revelar } from "@/components/revelar";
 import { TarjetaProducto } from "@/components/tarjeta-producto";
 import { IconoDevolucion, IconoFlecha, IconoTabla } from "@/components/iconos";
@@ -13,6 +14,7 @@ import {
   productosPorCategoria
 } from "@/data/productos";
 import { formatearCOP } from "@/lib/format";
+import { mensajeProducto } from "@/lib/contacto";
 
 type Props = {
   params: { slug: string };
@@ -113,6 +115,12 @@ export default function PaginaProducto({ params }: Props) {
 
           <div className="mt-7 border-t border-tinta/10 pt-7">
             <CompraProducto producto={producto} />
+            <BotonWhatsApp
+              mensaje={mensajeProducto(producto.nombre, producto.slug)}
+              variante="contorno"
+              texto="Preguntar por WhatsApp"
+              className="mt-3 w-full"
+            />
           </div>
 
           <section className="mt-10 grid gap-8 border-t border-tinta/10 pt-7 sm:grid-cols-2" aria-label="Detalles y cuidado">

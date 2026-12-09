@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { CarritoProvider } from "@/components/carrito/carrito-provider";
+import { FavoritosProvider } from "@/components/favoritos/favoritos-provider";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import "./globals.css";
@@ -42,15 +43,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es-CO" className={`${fraunces.variable} ${inter.variable}`}>
       <body className="font-sans antialiased">
         <CarritoProvider>
-          <a
-            href="#contenido"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-tinta focus:px-5 focus:py-3 focus:text-sm focus:text-crema"
-          >
-            Saltar al contenido
-          </a>
-          <Header />
-          <main id="contenido">{children}</main>
-          <Footer />
+          <FavoritosProvider>
+            <a
+              href="#contenido"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-tinta focus:px-5 focus:py-3 focus:text-sm focus:text-crema"
+            >
+              Saltar al contenido
+            </a>
+            <Header />
+            <main id="contenido">{children}</main>
+            <Footer />
+          </FavoritosProvider>
         </CarritoProvider>
       </body>
     </html>

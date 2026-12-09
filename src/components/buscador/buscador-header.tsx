@@ -1,27 +1,64 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { IconoBusqueda } from "@/components/iconos";
 
 export function BuscadorHeader() {
   const router = useRouter();
+  const pathname = usePathname();
   const [texto, setTexto] = useState("");
+  const ultimoTexto = useRef("");
+  const temporizador = useRef<number | null>(null);
+
+  function limpiarConsulta() {
+    const parametros = new URLSearchParams(window.location.search);
+    if (!parametros.has("q")) return;
+    parametros.delete("q");
+    const consulta = parametros.toString();
+    router.replace(consulta ? `${pathname}?${consulta}` : pathname, { scroll: false });
+  }
 
   useEffect(() => {
+    if (temporizador.current !== null) {
+      window.clearTimeout(temporizador.current);
+      temporizador.current = null;
+    }
+    if (ultimoTexto.current === texto) return;
+    ultimoTexto.current = texto;
+
     const consulta = texto.trim();
-    if (!consulta) return;
-    const temporizador = window.setTimeout(() => {
-      router.push(`/productos?q=${encodeURIComponent(consulta)}`, { scroll: false });
+    if (consulta.length < 2) {
+      limpiarConsulta();
+      return;
+    }
+
+    temporizador.current = window.setTimeout(() => {
+      temporizador.current = null;
+      router.replace(`/productos?q=${encodeURIComponent(consulta)}`, { scroll: false });
     }, 350);
-    return () => window.clearTimeout(temporizador);
-  }, [texto, router]);
+
+    return () => {
+      if (temporizador.current !== null) {
+        window.clearTimeout(temporizador.current);
+        temporizador.current = null;
+      }
+    };
+  }, [texto, router, pathname]);
 
   function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
+    if (temporizador.current !== null) {
+      window.clearTimeout(temporizador.current);
+      temporizador.current = null;
+    }
+
     const consulta = texto.trim();
-    if (!consulta) return;
-    router.push(`/productos?q=${encodeURIComponent(consulta)}`, { scroll: false });
+    if (consulta.length < 2) {
+      limpiarConsulta();
+      return;
+    }
+    router.replace(`/productos?q=${encodeURIComponent(consulta)}`, { scroll: false });
   }
 
   return (

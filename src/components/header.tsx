@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BotonCarrito } from "@/components/carrito/boton-carrito";
 import { BotonFavoritosHeader } from "@/components/favoritos/boton-favoritos-header";
 import { BuscadorHeader } from "@/components/buscador/buscador-header";
+import { MenuMovil } from "@/components/navegacion/menu-movil";
 import { IconoBusqueda } from "@/components/iconos";
 
 const enlaces = [
@@ -46,12 +47,7 @@ export function Header() {
           >
             <IconoBusqueda className="h-5 w-5" />
           </Link>
-          <Link
-            href="/nosotros"
-            className="rounded-full px-1.5 py-2 text-[11px] font-medium text-tinta/70 transition hover:text-tinta sm:text-xs md:hidden"
-          >
-            Nosotros
-          </Link>
+          <MenuMovil />
           <BotonFavoritosHeader />
           <BotonCarrito />
         </div>

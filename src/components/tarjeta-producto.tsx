@@ -3,6 +3,7 @@ import type { Producto } from "@/data/productos";
 import { ETIQUETAS_CATEGORIA } from "@/data/productos";
 import { formatearCOP } from "@/lib/format";
 import { VisualProducto } from "@/components/visual-producto";
+import { BotonFavorito } from "@/components/favoritos/boton-favorito";
 
 type Props = {
   producto: Producto;
@@ -12,6 +13,7 @@ export function TarjetaProducto({ producto }: Props) {
   const agotado = producto.stock === 0;
   return (
     <article className="group relative flex h-full flex-col">
+      <BotonFavorito producto={producto} className="absolute right-3 top-3 z-10" />
       <Link
         href={`/productos/${producto.slug}`}
         className="block rounded-2xl focus-visible:outline-offset-8"

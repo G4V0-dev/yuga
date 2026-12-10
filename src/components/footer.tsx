@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { CATEGORIAS, ETIQUETAS_CATEGORIA } from "@/data/productos";
+import { construirEnlaceWhatsApp, enlaceTelefono, mensajeGeneral, TELEFONO_MOSTRADO } from "@/lib/contacto";
+import { IconoWhatsApp } from "@/components/iconos";
 
 export function Footer() {
   return (
@@ -15,6 +17,12 @@ export function Footer() {
               temporada tras temporada.
             </p>
             <p className="mt-5 text-xs text-tinta/50">Bogotá · Envíos a todo el país</p>
+            <Link
+              href="/nosotros"
+              className="mt-4 inline-flex text-sm font-medium text-terracota underline-offset-2 hover:underline"
+            >
+              Nosotros · conoce el taller
+            </Link>
           </div>
 
           <nav aria-label="Catálogo">
@@ -62,7 +70,22 @@ export function Footer() {
                   hola@yuga.co
                 </a>
               </li>
-              <li>WhatsApp: +57 310 000 0000</li>
+              <li>
+                <a
+                  href={construirEnlaceWhatsApp(mensajeGeneral)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 transition hover:text-terracota"
+                >
+                  <IconoWhatsApp className="h-4 w-4 text-oliva" />
+                  WhatsApp
+                </a>
+              </li>
+              <li>
+                <a href={enlaceTelefono()} className="transition hover:text-terracota">
+                  {TELEFONO_MOSTRADO}
+                </a>
+              </li>
               <li>Lun a vie · 9:00 a 18:00</li>
             </ul>
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-oliva/20 bg-crema/60 px-3 py-1.5 text-[11px] font-medium text-oliva">

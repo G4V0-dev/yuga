@@ -5,6 +5,7 @@ import type { Producto } from "@/data/productos";
 import { CANTIDAD_MAXIMA, crearItemDesdeProducto, despacharCarrito } from "@/lib/carrito";
 import { formatearCOP } from "@/lib/format";
 import { useCarritoUI } from "@/components/carrito/carrito-provider";
+import { BotonFavorito } from "@/components/favoritos/boton-favorito";
 import { IconoFlecha, IconoMas, IconoMenos } from "@/components/iconos";
 
 type Props = {
@@ -141,6 +142,7 @@ export function CompraProducto({ producto }: Props) {
             {!agotado ? <IconoFlecha className="h-4 w-4" /> : null}
           </button>
         </div>
+        <BotonFavorito producto={producto} className="shrink-0" />
       </div>
 
       <p id="estado-stock" className="mt-3 flex items-center gap-2 text-xs text-tinta/55">

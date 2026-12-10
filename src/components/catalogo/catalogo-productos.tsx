@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Revelar } from "@/components/revelar";
 import { TarjetaProducto } from "@/components/tarjeta-producto";
+import { BuscadorCatalogo } from "@/components/buscador/buscador-catalogo";
 import { OrdenProductos } from "@/components/catalogo/orden-productos";
+import { buscarProductos } from "@/lib/busqueda";
 import { construirUrlCatalogo, type OrdenCatalogo } from "@/lib/catalogo";
 import {
   CATEGORIAS,
@@ -42,9 +44,11 @@ export function CatalogoProductos() {
   const searchParams = useSearchParams();
   const categoria = leerCategoria(searchParams.get("categoria"));
   const orden = leerOrden(searchParams.get("orden"));
+  const q = (searchParams.get("q") ?? "").trim();
 
   const filtrados = categoria ? productos.filter((producto) => producto.categoria === categoria) : productos;
-  const listado = ordenarProductos(filtrados, orden);
+  const buscados = buscarProductos(q, filtrados);
+  const listado = ordenarProductos(buscados, orden);
 
   return (
     <div className="contenedor pb-16 pt-8 sm:pt-12">
@@ -84,47 +88,49 @@ export function CatalogoProductos() {
         </p>
       </header>
 
-      <div className="mt-8 flex flex-col gap-5 border-y border-tinta/10 py-4 lg:flex-row lg:items-center lg:justify-between">
-        <nav aria-label="Filtrar por categoría" className="flex flex-wrap gap-2">
-          <Link
-            href={construirUrlCatalogo(undefined, orden)}
-            aria-current={!categoria ? "page" : undefined}
-            className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition ${
-              !categoria
-                ? "border-tinta bg-tinta text-crema"
-                : "border-tinta/15 bg-crema text-tinta/65 hover:border-tinta/35 hover:text-tinta"
-            }`}
-          >
-            Todo
-            <span className="text-[10px] opacity-60">{productos.length}</span>
-          </Link>
-          {CATEGORIAS.map((opcion) => {
-            const activa = categoria === opcion;
-            const cantidad = productos.filter((producto) => producto.categoria === opcion).length;
-            return (
-              <Link
-                key={opcion}
-                href={construirUrlCatalogo(opcion, orden)}
-                aria-current={activa ? "page" : undefined}
-                className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition ${
-                  activa
-                    ? "border-tinta bg-tinta text-crema"
-                    : "border-tinta/15 bg-crema text-tinta/65 hover:border-tinta/35 hover:text-tinta"
-                }`}
-              >
-                {ETIQUETAS_CATEGORIA[opcion]}
-                <span className="text-[10px] opacity-60">{cantidad}</span>
-              </Link>
-            );
-          })}
-        </nav>
+      <div className="mt-8 border-y border-tinta/10 py-4">
+        <BuscadorCatalogo cantidad={listado.length} />
+        <div className="mt-4 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <nav aria-label="Filtrar por categoría" className="flex flex-wrap gap-2">
+            <Link
+              href={construirUrlCatalogo(undefined, orden, q)}
+              aria-current={!categoria ? "page" : undefined}
+              className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition ${
+                !categoria
+                  ? "border-tinta bg-tinta text-crema"
+                  : "border-tinta/15 bg-crema text-tinta/65 hover:border-tinta/35 hover:text-tinta"
+              }`}
+            >
+              Todo
+              <span className="text-[10px] opacity-60">{productos.length}</span>
+            </Link>
+            {CATEGORIAS.map((opcion) => {
+              const activa = categoria === opcion;
+              const cantidad = productos.filter((producto) => producto.categoria === opcion).length;
+              return (
+                <Link
+                  key={opcion}
+                  href={construirUrlCatalogo(opcion, orden, q)}
+                  aria-current={activa ? "page" : undefined}
+                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition ${
+                    activa
+                      ? "border-tinta bg-tinta text-crema"
+                      : "border-tinta/15 bg-crema text-tinta/65 hover:border-tinta/35 hover:text-tinta"
+                  }`}
+                >
+                  {ETIQUETAS_CATEGORIA[opcion]}
+                  <span className="text-[10px] opacity-60">{cantidad}</span>
+                </Link>
+              );
+            })}
+          </nav>
 
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-xs text-tinta/55" aria-live="polite">
-            {listado.length} {listado.length === 1 ? "pieza" : "piezas"}
-            {categoria ? ` en ${ETIQUETAS_CATEGORIA[categoria].toLowerCase()}` : " en total"}
-          </p>
-          <OrdenProductos categoria={categoria} orden={orden} />
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <p className="text-xs text-tinta/55">
+              {categoria ? `En ${ETIQUETAS_CATEGORIA[categoria]}` : "Todas las piezas"}
+            </p>
+            <OrdenProductos categoria={categoria} orden={orden} q={q} />
+          </div>
         </div>
       </div>
 
@@ -135,6 +141,16 @@ export function CatalogoProductos() {
               <TarjetaProducto producto={producto} />
             </Revelar>
           ))}
+        </div>
+      ) : q ? (
+        <div className="mt-16 rounded-2xl border border-dashed border-tinta/20 bg-crema/60 px-6 py-14 text-center">
+          <h2 className="font-serif text-3xl">No encontramos piezas para «{q}»</h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-tinta/60">
+            Prueba con otra palabra o revisa todo el catálogo. También puedes buscar por material o medida.
+          </p>
+          <Link href="/productos" className="boton-primario mt-6">
+            Ver todo el catálogo
+          </Link>
         </div>
       ) : (
         <div className="mt-16 rounded-2xl border border-dashed border-tinta/20 bg-crema/60 px-6 py-14 text-center">

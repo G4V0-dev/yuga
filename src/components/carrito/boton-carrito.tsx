@@ -16,7 +16,7 @@ export function BotonCarrito() {
       aria-label={`Abrir carrito, ${cantidad} ${cantidad === 1 ? "unidad" : "unidades"}`}
     >
       <IconoBolsa className="h-5 w-5" />
-      <span className="hidden sm:inline">Carrito</span>
+      <span className="hidden lg:inline">Carrito</span>
       <span
         key={cantidad}
         className={`grid h-5 min-w-5 place-items-center rounded-full px-1 text-[11px] font-bold ${
